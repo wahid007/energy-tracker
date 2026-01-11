@@ -4,7 +4,8 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Zap, FileText } from 'lucide-react';
+import { Zap, FileText, Sun, Moon } from 'lucide-react';
+import { useTheme } from '@/components/providers/ThemeProvider';
 
 interface NavigationProps {
   className?: string;
@@ -12,6 +13,7 @@ interface NavigationProps {
 
 export function Navigation({ className }: NavigationProps) {
   const pathname = usePathname();
+  const { theme, toggleTheme } = useTheme();
 
   const getActiveTab = () => {
     if (pathname?.includes('/quarterly')) return 'quarterly';
@@ -27,27 +29,43 @@ export function Navigation({ className }: NavigationProps) {
           <h1 className="text-lg font-semibold">EnergyTrack</h1>
         </div>
 
-        <nav className="flex items-center gap-6">
+        <nav className="flex items-center gap-4">
           <Tabs value="overview" className="w-[400px]">
             <TabsList className="grid w-full grid-cols-3">
-              <TabsTrigger value="monthly">
+              <TabsTrigger value="monthly" className="h-9">
                 <Link href="/">Mensuelle</Link>
               </TabsTrigger>
-              <TabsTrigger value="quarterly">
+              <TabsTrigger value="quarterly" className="h-9">
                 <Link href="/quarterly">Trimestrielle</Link>
               </TabsTrigger>
-              <TabsTrigger value="yearly">
+              <TabsTrigger value="yearly" className="h-9">
                 <Link href="/yearly">Annuelle</Link>
               </TabsTrigger>
             </TabsList>
           </Tabs>
 
-          <Button variant="ghost" size="icon" asChild>
-            <Link href="/add">
-              <FileText className="h-4 w-4" />
-              <span className="sr-only">Ajouter</span>
-            </Link>
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleTheme}
+              className="h-9 w-9"
+              aria-label={theme === 'light' ? 'Activer mode sombre' : 'Activer mode clair'}
+            >
+              {theme === 'light' ? (
+                <Moon className="h-4 w-4" />
+              ) : (
+                <Sun className="h-4 w-4" />
+              )}
+            </Button>
+
+            <Button variant="ghost" size="icon" asChild>
+              <Link href="/add" className="h-9 w-9">
+                <FileText className="h-4 w-4" />
+                <span className="sr-only">Ajouter un relevé</span>
+              </Link>
+            </Button>
+          </div>
         </nav>
       </div>
     </header>

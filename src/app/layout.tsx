@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navigation } from '@/components/layout/Navigation';
+import { ThemeProvider } from '@/components/providers/ThemeProvider';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,7 +17,8 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "EnergyTrack - Suivi Consommation Électrique",
   description: "Application de suivi périodique de votre consommation électrique domestique",
-  keywords: "électricité, suivi, consommation, énergie, dashboard"
+  keywords: "électricité, suivi, consommation, énergie, dashboard",
+  manifest: "/manifest.json"
 };
 
 export default function RootLayout({
@@ -25,14 +27,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
+    <html lang="fr" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-background font-sans`}
       >
-        <Navigation />
-        <main className="flex-1">
-          {children}
-        </main>
+        <ThemeProvider>
+          <Navigation />
+          <main className="flex-1">
+            {children}
+          </main>
+        </ThemeProvider>
       </body>
     </html>
   );

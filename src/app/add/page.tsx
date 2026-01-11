@@ -24,7 +24,7 @@ export default function AddPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <EnergyInputForm onSuccess={() => window.location.href = '/'} />
+          <EnergyInputForm />
         </CardContent>
       </Card>
     </div>
